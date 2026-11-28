@@ -1,6 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
-#include <fryy_55.amber/include/amber.hpp>
+#include <fryy_55.amber/amber.hpp>
 using namespace geode::prelude;
 
 

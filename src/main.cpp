@@ -3,7 +3,7 @@
 using namespace geode::prelude;
 
 #include <Geode/modify/PlayLayer.hpp>
-#include <prevter.imageplus/include/api.hpp>
+#include <prevter.imageplus/api.hpp>
 #include <Geode/modify/PauseLayer.hpp>
 
 bool hasDoneThisAttempt = false;
@@ -12,8 +12,8 @@ bool hasDoneThisAttempt = false;
 
 class $modify(FiveFivePlayLayer, PlayLayer) {
 
-	bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-		if (!PlayLayer::init(level, useReplay, dontCreateObjects)) {
+	bool init(GJGameLevel* level, bool dontCreateObjects) {
+		if (!PlayLayer::init(level, dontCreateObjects)) {
 			return false;
 		}
 
@@ -256,7 +256,7 @@ class $modify(FiveFivePauseLayer, PauseLayer) {
 						this->schedule(schedule_selector(FiveFivePauseLayer::checkIfDone));
 						m_fields->canUnpause = false;
 						
-						std::filesystem::path audioFile;
+						asp::fs::Path audioFile;
 						float percent = PlayLayer::get()->getCurrentPercent();
 
 						if (Mod::get()->getSettingValue<bool>("vortrox") && (percent >= 92 && percent < 93)) {
@@ -269,7 +269,7 @@ class $modify(FiveFivePauseLayer, PauseLayer) {
 						FMOD::Channel* channel = nullptr;
 						FMOD::System* system = FMODAudioEngine::sharedEngine()->m_system;
 										
-						system->createSound(geode::utils::string::pathToString(audioFile).c_str(), FMOD_DEFAULT, nullptr, &sound);
+						system->createSound(audioFile.string().c_str(), FMOD_DEFAULT, nullptr, &sound);
 						system->playSound(sound, nullptr, false, &m_fields->m_soundChannel);
 
 						if (m_fields->m_soundChannel) { // just to make sure its not null for whatever reason
