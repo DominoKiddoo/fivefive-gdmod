@@ -1,3 +1,6 @@
+# 1.2.2
+- Update to 2.2091
+
 # 1.2.1
 - Fixed minor typos that were annoying me
 
