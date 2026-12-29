@@ -1,3 +1,6 @@
+# 1.2.3
+- Fix vital mistake in mods settings
+
 # 1.2.2
 - Update to 2.2091
 
